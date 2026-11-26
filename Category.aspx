@@ -52,7 +52,7 @@
                       </asp:RequiredFieldValidator>
                   </div>
                      <div class="col-md-8">
-                       <label class="form-label">Category Name</label>
+                       <label class="form-label">Category Description</label>
 
                        <asp:TextBox
                            ID="txtDescription"
@@ -75,6 +75,96 @@
                   </div>
 
               </div>
+          </div>
+      </div>
+        <!-- Category List -->
+      <div class="card border-0 shadow-sm">
+
+          <div class="card-header bg-white border-0 pt-4 px-4">
+              <h5 class="fw-bold mb-0">Category List</h5>
+          </div>
+
+          <div class="card-body p-4">
+
+              <!-- Search -->
+              <div class="row g-2 mb-4">
+
+                  <div class="col-md-8">
+                      <asp:TextBox
+                          ID="txtSearch"
+                          runat="server"
+                          CssClass="form-control"
+                          placeholder="Search category name...">
+                      </asp:TextBox>
+                  </div>
+
+                  <div class="col-md-4">
+                      <div class="d-flex gap-2">
+
+                          <asp:Button
+                              ID="btnSearch"
+                              runat="server"
+                              Text="Search"
+                              CssClass="btn btn-secondary flex-fill"
+                              OnClick="btnSearch_Click"
+                              CausesValidation="false" />
+
+                          <asp:Button
+                              ID="btnShowAll"
+                              runat="server"
+                              Text="Show All"
+                              CssClass="btn btn-secondary flex-fill"
+                              OnClick="btnShowAll_Click"
+                              CausesValidation="false" />
+
+                      </div>
+                  </div>
+
+              </div>
+
+              <!-- GridView -->
+              <div class="table-responsive">
+
+                  <asp:GridView
+                      ID="gvCategories"
+                      runat="server"
+                      AutoGenerateColumns="False"
+                      DataKeyNames="CategoryID"
+                      CssClass="table table-hover align-middle"
+                      GridLines="None"
+                      EmptyDataText="No categories found."
+                      OnRowEditing="gvCategories_RowEditing"
+                      OnRowCancelingEdit="gvCategories_RowCancelingEdit"
+                      OnRowUpdating="gvCategories_RowUpdating"
+                      OnRowDeleting="gvCategories_RowDeleting">
+
+                      <Columns>
+
+                        <asp:BoundField
+                            DataField="CategoryID"
+                            HeaderText="ID"
+                            ReadOnly="True" />
+
+                        <asp:BoundField
+                            DataField="CategoryName"
+                            HeaderText="Category Name" />
+
+                        <asp:CommandField
+                            ShowEditButton="True"
+                            EditText="Edit"
+                            UpdateText="Update"
+                            CancelText="Cancel" />
+
+                        <asp:CommandField
+                            ShowDeleteButton="True"
+                            DeleteText="Delete" />
+
+                    </Columns>
+
+                  </asp:GridView>
+
+              </div>
+
           </div>
       </div>
 

@@ -16,6 +16,7 @@
                 <p class="text-muted small mb-0">
                     Enter the medicine details below
                 </p>
+
             </div>
 
             <div class="card-body p-4">

@@ -115,9 +115,14 @@ namespace Medicube
             cmd.Parameters.AddWithValue("@manufactureDate", manufactureDate);
             cmd.Parameters.AddWithValue("@expiryDate", expiryDate);
 
+            lblMessage.Text = "Medicine added successfully!";
+            lblMessage.ForeColor = System.Drawing.Color.Green;
+
             // Execute query
             cmd.ExecuteNonQuery();
-
+            clearInputs();
+            con.Close();
+            
         }
     }
 }

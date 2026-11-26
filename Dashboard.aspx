@@ -266,12 +266,7 @@
 
     </div>
 
-    <!-- Footer -->
-    <div class="text-center text-muted small py-3">
-        Medicube Medical Inventory Management System
-        <br />
-        &copy; <%= DateTime.Now.Year %> All rights reserved.
-    </div>
+   
 
 </div>
     </div>
